@@ -1,0 +1,22 @@
+refactoring-skills
+Copyright (c) 2026 Radovan Bednar
+
+This product uses terminology from the following third-party works. No text
+or illustrations from these sources are reproduced in this repository;
+terminology is used as industry vocabulary and canonical URLs are linked
+where relevant.
+
+1. Martin Fowler, "Refactoring: Improving the Design of Existing Code"
+   (1999; 2nd edition 2018, with Kent Beck). Published by Addison-Wesley.
+   Source of code smell names and refactoring technique names.
+
+2. Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides ("Gang of Four"),
+   "Design Patterns: Elements of Reusable Object-Oriented Software"
+   (1994). Published by Addison-Wesley.
+   Source of design pattern names.
+
+3. Refactoring.Guru (https://refactoring.guru) by Alexander Shvets.
+   Canonical web reference linked from skill content. Used in accordance with
+   the site's Content Usage Policy (https://refactoring.guru/content-usage-policy):
+   links to specific pages; no substantial portions of text reproduced;
+   no illustrations used.

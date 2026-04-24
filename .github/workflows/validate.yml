@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontmatter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SKILL.md frontmatter
+        run: |
+          set -e
+          fail=0
+          for f in skills/*/SKILL.md; do
+            echo "Checking $f"
+            awk '/^---$/{c++; next} c==1{print}' "$f" > /tmp/fm
+            name=$(grep -E '^name:' /tmp/fm | sed 's/^name:[[:space:]]*//')
+            desc=$(grep -E '^description:' /tmp/fm | sed 's/^description:[[:space:]]*//')
+            if [ -z "$name" ]; then echo "FAIL: $f missing name"; fail=1; fi
+            if [ -z "$desc" ]; then echo "FAIL: $f missing description"; fail=1; fi
+            if [ ${#name} -gt 64 ]; then echo "FAIL: $f name > 64 chars"; fail=1; fi
+            if [ ${#desc} -gt 1024 ]; then echo "FAIL: $f description > 1024 chars"; fail=1; fi
+            if echo "$name" | grep -qE '[^a-z0-9-]'; then echo "FAIL: $f name has invalid chars"; fail=1; fi
+            if echo "$name" | grep -qiE 'anthropic|claude'; then echo "FAIL: $f name uses reserved word"; fail=1; fi
+          done
+          exit $fail
